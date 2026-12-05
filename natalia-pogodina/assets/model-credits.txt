@@ -1,0 +1,3 @@
+Hand reconstructed from the user-provided images.jpg reference.
+Generated with Tripo H3.1 through Higgsfield, 2026-11-25.
+Nail finish/design shader and orbit interface authored for this website.

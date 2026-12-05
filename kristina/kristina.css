@@ -1,0 +1,105 @@
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('assets/playfair-cyrillic.woff2') format('woff2');
+  font-weight: 750;
+  font-display: swap;
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('assets/playfair-cyrillic-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+.rose { --display-ink: #3e1a2a; }
+
+.rose .brand {
+  font: 750 1.65rem/1.08 'Playfair Display', Georgia, serif;
+  color: var(--display-ink);
+  letter-spacing: -.045em;
+}
+
+.rose .hero h1 {
+  font: 750 clamp(3.2rem, 8.15vw, 8.6rem)/.98 'Playfair Display', Georgia, serif;
+  color: var(--display-ink);
+  letter-spacing: -.06em;
+}
+
+.rose .hero h1::first-letter { font-style: italic; font-weight: 700; }
+.rose .hero .eyebrow { color: var(--accent); margin-bottom: clamp(13px, 2vw, 26px); }
+.rose .hero-subtitle { margin-top: clamp(14px, 2.2vw, 30px); }
+
+.rose .section h2 {
+  font: 750 clamp(2.7rem, 5.85vw, 6.2rem)/1.04 'Playfair Display', Georgia, serif;
+  color: var(--display-ink);
+  letter-spacing: -.058em;
+  text-wrap: balance;
+}
+.rose .section h2 em { font-weight: 700; }
+
+.portfolio-controls[hidden], .portfolio-stage .shot[hidden] { display: none; }
+.portfolio-layout.is-carousel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(15rem, 1fr);
+  gap: clamp(18px, 5vw, 74px);
+  align-items: center;
+  max-width: 71rem;
+}
+
+.rose .is-carousel .portfolio-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  aspect-ratio: 1.15;
+  max-width: none;
+  min-width: 0;
+  overflow: hidden;
+  background-color: #eed5df;
+  touch-action: pan-y pinch-zoom;
+}
+
+.rose .is-carousel .portfolio-stage .shot {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.portfolio-stage .shot:focus-visible { outline-offset: -5px; }
+.is-carousel .portfolio-stage .media { height: 100%; aspect-ratio: auto; background-color: #eed5df; }
+.portfolio-stage .shot img { object-fit: cover; object-position: center 58%; }
+.portfolio-stage .shot img[src$='-restored.webp'] { transform: scale(1.04); }
+.portfolio-stage[data-direction] .shot:not([hidden]) {
+  animation: portfolio-slide .42s cubic-bezier(.22, .61, .36, 1) both;
+  --slide-offset: 20px;
+}
+.portfolio-stage[data-direction='backward'] .shot:not([hidden]) { --slide-offset: -20px; }
+
+@keyframes portfolio-slide {
+  from { opacity: .25; transform: translateX(var(--slide-offset)); }
+  to { opacity: 1; transform: none; }
+}
+
+.portfolio-caption { min-height: 6rem; margin-bottom: 15px; }
+[data-gallery-count] { margin-bottom: 6px; color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+[data-gallery-caption] { max-width: 24ch; font: 750 clamp(1.24rem, 2.25vw, 2.2rem)/1.18 'Playfair Display', Georgia, serif; color: var(--display-ink); letter-spacing: -.025em; }
+.portfolio-step { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.portfolio-step .action { min-width: 90px; border-color: var(--rule); font-weight: 700; }
+.portfolio-step .action:last-child { background-color: #ed9dbb; border-color: #9c526e; }
+.portfolio-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(4px, 1vw, 9px); }
+.portfolio-thumb { min-width: 0; min-height: 44px; padding: 2px; border: 1px solid transparent; background: transparent; }
+.portfolio-thumb[aria-current='true'] { border-color: var(--accent); }
+.portfolio-thumb .media { aspect-ratio: 1; }
+
+@media (max-width: 700px) {
+  .rose .brand { font-size: 1.35rem; }
+  .rose .hero h1 { font-size: clamp(2.9rem, 13.4vw, 5.65rem); }
+  .rose .section h2 { font-size: clamp(2.05rem, 9.15vw, 3.6rem); }
+  .portfolio-layout.is-carousel { grid-template-columns: minmax(0, 1fr); }
+  .rose .is-carousel .portfolio-stage { aspect-ratio: 1; }
+  .portfolio-caption { min-height: 3.8rem; margin-bottom: 10px; }
+  .portfolio-step { margin-bottom: 12px; }
+}
